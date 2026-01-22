@@ -1,0 +1,23 @@
+config system global
+  set auth-ike-saml-port [PORT NUMBER]
+  setremoteauthtimeout 200
+end
+
+config user saml
+  set entity-id "https://[PUBLIC IP]:[PORT NUMBER]/remote/saml/metadata"
+  set single-sign-on-url "https://[PUBLIC IP]:[PORT NUMBER]/remote/saml/login"
+  set single-logout-url "https://[PUBLIC IP]:[PORT NUMBER]/remote/saml/logout"
+  set idp-entity-id "https://sts.windows.net/xxxxx-xxxxx-xxxx-4-123fd992b2c1/"
+  set idp-single-sign-on-url "https://login.microsoftonline.com/xxxxx-xxxxx-xxxx-4-123fd992b2c1/saml2"
+  set idp-single-logout-url "https://login.microsoftonline.com/xxxxx-xxxxx-xxxx-4-123fd992b2c1/saml2"
+  set idp-cert "[CERTIFICATE NAME]"
+  set user-name "username"
+  set group-name "group"
+  set digest-method sha1
+next
+end
+
+config user group
+  edit [FIREWALL GROUP NAME]
+  config match
+    
